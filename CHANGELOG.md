@@ -6,6 +6,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.3.1] - 2026-12-02
+
+### Fixed
+
+- The truck icon is now an inline SVG instead of a Material Icons font glyph, so it is shown in themes that do not load Material Icons (e.g. Warehouse).
+
 ## [1.3.0] - 2026-12-02
 
 ### Removed

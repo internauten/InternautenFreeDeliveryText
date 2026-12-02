@@ -26,7 +26,7 @@ class InternautenFreeDeliveryText extends Module
     {
         $this->name = 'internautenfreedeliverytext';
         $this->tab = 'shipping_logistics';
-        $this->version = '1.3.0';
+        $this->version = '1.3.1';
         $this->author = 'die.internauten.ch';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.0.0', 'max' => _PS_VERSION_];
