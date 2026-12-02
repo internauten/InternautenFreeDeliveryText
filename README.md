@@ -95,7 +95,7 @@ How to create a new release that builds the ZIP and attaches it to the GitHub Re
    git push origin v1.2.3
    ```
 
-4. GitHub Actions runs the workflow, creates `internautenfreedeliverytext.zip`, and attaches it to the release.
+4. GitHub Actions runs the workflow, creates `internautenfreedeliverytext-<version>.zip`, and attaches it to the release.
 
 Notes:
 

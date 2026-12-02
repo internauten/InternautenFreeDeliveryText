@@ -21,15 +21,25 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Determine version
+        run: |
+          VERSION=$(grep -oP "this->version\s*=\s*'\K[^']+" internautenfreedeliverytext/internautenfreedeliverytext.php)
+          if [ -z "$VERSION" ]; then
+            echo "Could not determine module version" >&2
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "ZIP_NAME=internautenfreedeliverytext-$VERSION.zip" >> "$GITHUB_ENV"
+
       - name: Create zip
         run: |
-          zip -r internautenfreedeliverytext.zip internautenfreedeliverytext
+          zip -r "$ZIP_NAME" internautenfreedeliverytext
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: internautenfreedeliverytext-zip
-          path: internautenfreedeliverytext.zip
+          name: internautenfreedeliverytext-${{ env.VERSION }}-zip
+          path: ${{ env.ZIP_NAME }}
           if-no-files-found: error
 
       - name: Extract release notes
@@ -78,4 +88,4 @@ jobs:
         with:
           name: internautenfreedeliverytext ${{ github.ref_name }}
           body_path: release-notes.md
-          files: internautenfreedeliverytext.zip
+          files: ${{ env.ZIP_NAME }}
