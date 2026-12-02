@@ -1,0 +1,33 @@
+<!-- Documents the release history and notable module changes for maintainers and merchants. -->
+<!-- Copyright (c) 2026 die.internauten.ch GmbH -->
+<!-- License: MIT -->
+
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- Option "Carriers by default group only": only carriers assigned to the customer's default group are offered (hook `actionFilterDeliveryOptionList`). The missing-amount calculation uses the same rule.
+
+## [1.1.0] - 2026-12-02
+
+### Added
+
+- Second display position between the cart totals and the voucher field (custom hook `displayInternautenFreeDeliveryText`, called by the child theme). Position is configurable: both, totals only, footer only.
+
+## [1.0.1] - 2026-12-02
+
+### Fixed
+
+- The text is refreshed after AJAX cart updates (quantity change, product removal).
+
+## [1.0.0] - 2026-12-02
+
+### Added
+
+- Message in the shopping cart with the amount still missing for free delivery.
+- Takes the global setting "Free shipping starts at" and carrier specific price ranges into account.
+- Per-language text with `{amount}` placeholder, enable/disable switch.
