@@ -20,7 +20,6 @@ A PrestaShop module that shows a message in the shopping cart with the amount st
 - Per-language text with an `{amount}` placeholder (default texts in German, English, French and Italian)
 - Back office translated into German (`de`), English (`en`), French (`fr`) and Italian (`it`)
 - Configurable position: below the product list, between the totals and the voucher field, or both
-- Optional: offer only carriers of the customer's **default group**
 - Tested with PrestaShop 9.1.4 and the `warehouse` theme (child theme `warehousechild`)
 
 ## Installation
@@ -35,7 +34,6 @@ A PrestaShop module that shows a message in the shopping cart with the amount st
 | Setting | Description |
 |---|---|
 | Enabled | Switches the message on or off |
-| Carriers by default group only | Offers only carriers assigned to the customer's default group (default: on) |
 | Position | Both, between totals and voucher field, or below the product list |
 | Text | Message per language. `{amount}` is replaced by the missing amount |
 
@@ -49,12 +47,6 @@ The module calculates the cart total at which delivery becomes free and shows th
 Nothing is shown if the cart is empty or virtual, a cart rule with free shipping is active, no threshold exists, or the threshold is already reached.
 
 Like the PrestaShop core, totals are compared **including tax**. For customer groups that see prices without tax, the missing amount is converted to the net display.
-
-### Default group restriction
-
-PrestaShop offers the carriers of **all** groups a customer belongs to. With the option enabled, the module filters the delivery options (hook `actionFilterDeliveryOptionList`) so that only carriers assigned to the customer's **default group** remain. This applies to the display, the stored selection and order validation, because all use `Cart::getDeliveryOptionList()`. Guests and visitors without an account are not affected.
-
-If a default group has no matching carrier, the customer sees no shipping method at all.
 
 ## Theme integration
 

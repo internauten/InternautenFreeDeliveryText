@@ -6,6 +6,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.3.0] - 2026-12-02
+
+### Removed
+
+- The "Carriers by default group only" option and its hook `actionFilterDeliveryOptionList`. Carrier availability follows the PrestaShop core again (all groups of the customer). The upgrade removes the hook registration and the configuration value.
+
 ## [1.2.1] - 2026-12-02
 
 ### Added

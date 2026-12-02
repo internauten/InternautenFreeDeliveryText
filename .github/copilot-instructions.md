@@ -16,7 +16,6 @@ When changing any rule, update both files in the same commit and run `scripts/ch
 - Hooks:
   - `displayShoppingCartFooter`: message below the product list (refreshed after AJAX cart updates by `views/js/cart.js`, registered via `actionFrontControllerSetMedia`).
   - `displayInternautenFreeDeliveryText`: custom hook, called by the child theme template `checkout/_partials/cart-detailed-totals.tpl` (repository `wowtheme`) between the cart totals and the voucher field. The module needs no JavaScript there because PrestaShop re-renders that partial on cart changes.
-  - `actionFilterDeliveryOptionList`: optional restriction of carriers to the customer's default group.
 - The missing amount follows the PrestaShop core: tax included totals, threshold = lowest of `PS_SHIPPING_FREE_PRICE` and carrier price ranges with delivery price 0.
 - Target platforms:
   - PrestaShop >= 9.1.4
@@ -115,7 +114,7 @@ Do not add headers to existing files only because you modified them. Exempt: the
   find internautenfreedeliverytext -name '*.php' -print0 | xargs -0 -n1 php -l
   ```
 
-- After a behavior change, verify it in the local shop: put a product in the cart (below and above the free delivery threshold), change quantities and remove products (the text must update without a reload), and check a customer with several groups (default group restriction), in each active language.
+- After a behavior change, verify it in the local shop: put a product in the cart (below and above the free delivery threshold), change quantities and remove products (the text must update without a reload), in each active language.
 - Error messages must be clear and useful to developers and must not expose sensitive data.
 
 ## Release conventions

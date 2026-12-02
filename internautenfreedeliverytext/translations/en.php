@@ -13,8 +13,6 @@ $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_f
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_00d23a76e43b46dae9ec7aa9dcbebb32'] = 'Enabled';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_93cba07454f06a4a960172bbd6e2a435'] = 'Yes';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_bafd7322c6e97d25b6299b5d6fe8920b'] = 'No';
-$_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_ec9a8b0db1acf9c7e01e39b2bfbb886a'] = 'Carriers by default group only';
-$_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_af1464af93c627746c78bbe1ec4e8022'] = 'Offer only carriers assigned to the default group of the customer. PrestaShop normally offers carriers of all groups the customer belongs to.';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_52f5e0bc3859bc5f5e25130b6c7e8881'] = 'Position';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_312498e44a213865628568ff23081874'] = 'Between totals and voucher field and below the product list';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_3febbc7958f23d448f035a8e4a9df8b2'] = 'Between totals and voucher field';

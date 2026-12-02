@@ -13,8 +13,6 @@ $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_f
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_00d23a76e43b46dae9ec7aa9dcbebb32'] = 'Attivo';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_93cba07454f06a4a960172bbd6e2a435'] = 'Sì';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_bafd7322c6e97d25b6299b5d6fe8920b'] = 'No';
-$_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_ec9a8b0db1acf9c7e01e39b2bfbb886a'] = 'Corrieri solo per gruppo predefinito';
-$_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_af1464af93c627746c78bbe1ec4e8022'] = 'Offrire solo i corrieri assegnati al gruppo predefinito del cliente. PrestaShop normalmente offre i corrieri di tutti i gruppi a cui appartiene il cliente.';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_52f5e0bc3859bc5f5e25130b6c7e8881'] = 'Posizione';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_312498e44a213865628568ff23081874'] = 'Tra totale e campo buono e sotto l\'elenco dei prodotti';
 $_MODULE['<{internautenfreedeliverytext}prestashop>internautenfreedeliverytext_3febbc7958f23d448f035a8e4a9df8b2'] = 'Tra totale e campo buono';

@@ -20,14 +20,13 @@ class InternautenFreeDeliveryText extends Module
     private const CONF_ENABLED = 'INTERNAUTENFREEDELIVERYTEXT_ENABLED';
     private const CONF_TEXT = 'INTERNAUTENFREEDELIVERYTEXT_TEXT';
     private const CONF_POSITION = 'INTERNAUTENFREEDELIVERYTEXT_POSITION';
-    private const CONF_DEFAULT_GROUP_ONLY = 'INTERNAUTENFREEDELIVERYTEXT_DEFAULT_GROUP_ONLY';
     private const POSITIONS = ['both', 'totals', 'footer'];
 
     public function __construct()
     {
         $this->name = 'internautenfreedeliverytext';
         $this->tab = 'shipping_logistics';
-        $this->version = '1.2.1';
+        $this->version = '1.3.0';
         $this->author = 'die.internauten.ch';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.0.0', 'max' => _PS_VERSION_];
@@ -57,8 +56,6 @@ class InternautenFreeDeliveryText extends Module
             && $this->registerHook('actionFrontControllerSetMedia')
             && $this->registerHook('displayInternautenFreeDeliveryText')
             && Configuration::updateValue(self::CONF_POSITION, 'both')
-            && $this->registerHook('actionFilterDeliveryOptionList')
-            && Configuration::updateValue(self::CONF_DEFAULT_GROUP_ONLY, 1)
             && Configuration::updateValue(self::CONF_ENABLED, 1)
             && Configuration::updateValue(self::CONF_TEXT, $texts, true);
     }
@@ -68,8 +65,7 @@ class InternautenFreeDeliveryText extends Module
         return parent::uninstall()
             && Configuration::deleteByName(self::CONF_ENABLED)
             && Configuration::deleteByName(self::CONF_TEXT)
-            && Configuration::deleteByName(self::CONF_POSITION)
-            && Configuration::deleteByName(self::CONF_DEFAULT_GROUP_ONLY);
+            && Configuration::deleteByName(self::CONF_POSITION);
     }
 
     public function getContent()
@@ -83,7 +79,6 @@ class InternautenFreeDeliveryText extends Module
                 $texts[$idLang] = (string) Tools::getValue(self::CONF_TEXT . '_' . $idLang, '');
             }
             Configuration::updateValue(self::CONF_ENABLED, (int) Tools::getValue(self::CONF_ENABLED));
-            Configuration::updateValue(self::CONF_DEFAULT_GROUP_ONLY, (int) Tools::getValue(self::CONF_DEFAULT_GROUP_ONLY));
             $position = (string) Tools::getValue(self::CONF_POSITION);
             Configuration::updateValue(self::CONF_POSITION, in_array($position, self::POSITIONS, true) ? $position : 'both');
             Configuration::updateValue(self::CONF_TEXT, $texts, true);
@@ -107,17 +102,6 @@ class InternautenFreeDeliveryText extends Module
                         'values' => [
                             ['id' => 'on', 'value' => 1, 'label' => $this->l('Yes')],
                             ['id' => 'off', 'value' => 0, 'label' => $this->l('No')],
-                        ],
-                    ],
-                    [
-                        'type' => 'switch',
-                        'label' => $this->l('Carriers by default group only'),
-                        'name' => self::CONF_DEFAULT_GROUP_ONLY,
-                        'is_bool' => true,
-                        'desc' => $this->l('Offer only carriers assigned to the default group of the customer. PrestaShop normally offers carriers of all groups the customer belongs to.'),
-                        'values' => [
-                            ['id' => 'grp_on', 'value' => 1, 'label' => $this->l('Yes')],
-                            ['id' => 'grp_off', 'value' => 0, 'label' => $this->l('No')],
                         ],
                     ],
                     [
@@ -165,7 +149,6 @@ class InternautenFreeDeliveryText extends Module
 
         $helper->fields_value[self::CONF_ENABLED] = (int) Configuration::get(self::CONF_ENABLED);
         $helper->fields_value[self::CONF_POSITION] = $this->getDisplayPosition();
-        $helper->fields_value[self::CONF_DEFAULT_GROUP_ONLY] = (int) Configuration::get(self::CONF_DEFAULT_GROUP_ONLY);
         foreach ($languages as $language) {
             $idLang = (int) $language['id_lang'];
             $helper->fields_value[self::CONF_TEXT][$idLang] = (string) Configuration::get(self::CONF_TEXT, $idLang);
@@ -182,55 +165,6 @@ class InternautenFreeDeliveryText extends Module
                 'modules/' . $this->name . '/views/js/cart.js',
                 ['position' => 'bottom', 'priority' => 200]
             );
-        }
-    }
-
-    /**
-     * Group ids that decide which carriers a customer may use: only the default group if the
-     * restriction is enabled, otherwise all groups of the customer (PrestaShop behaviour).
-     *
-     * @return int[]
-     */
-    private function getCarrierGroupIds(Cart $cart): array
-    {
-        $customer = new Customer((int) $cart->id_customer);
-        if ((int) Configuration::get(self::CONF_DEFAULT_GROUP_ONLY) && Validate::isLoadedObject($customer) && (int) $customer->id_default_group) {
-            return [(int) $customer->id_default_group];
-        }
-
-        return array_map('intval', $customer->getGroups());
-    }
-
-    /**
-     * Removes delivery options with carriers that are not assigned to the default group of the customer.
-     */
-    public function hookActionFilterDeliveryOptionList(&$params)
-    {
-        if (!(int) Configuration::get(self::CONF_DEFAULT_GROUP_ONLY) || !isset($params['delivery_option_list'], $params['cart'])) {
-            return;
-        }
-
-        $cart = $params['cart'];
-        $customer = new Customer((int) $cart->id_customer);
-        if (!Validate::isLoadedObject($customer) || !(int) $customer->id_default_group) {
-            return;
-        }
-
-        $rows = Db::getInstance()->executeS(
-            'SELECT id_carrier FROM `' . _DB_PREFIX_ . 'carrier_group` WHERE id_group = ' . (int) $customer->id_default_group
-        ) ?: [];
-        $allowed = array_map('intval', array_column($rows, 'id_carrier'));
-
-        foreach ($params['delivery_option_list'] as $idAddress => $options) {
-            foreach ($options as $key => $option) {
-                foreach (array_keys($option['carrier_list']) as $idCarrier) {
-                    if (!in_array((int) $idCarrier, $allowed, true)) {
-                        unset($params['delivery_option_list'][$idAddress][$key]);
-
-                        break;
-                    }
-                }
-            }
         }
     }
 
@@ -349,7 +283,7 @@ class InternautenFreeDeliveryText extends Module
             return null;
         }
 
-        $groups = $this->getCarrierGroupIds($cart);
+        $groups = array_map('intval', (new Customer((int) $cart->id_customer))->getGroups());
         if (!$groups) {
             return null;
         }
