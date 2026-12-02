@@ -6,6 +6,13 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.1] - 2026-12-02
+
+### Added
+
+- Back office translations for German (`de`), English (`en`), French (`fr`) and Italian (`it`).
+- Default message texts for French and Italian on installation.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

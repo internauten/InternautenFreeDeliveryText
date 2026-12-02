@@ -27,7 +27,7 @@ class InternautenFreeDeliveryText extends Module
     {
         $this->name = 'internautenfreedeliverytext';
         $this->tab = 'shipping_logistics';
-        $this->version = '1.2.0';
+        $this->version = '1.2.1';
         $this->author = 'die.internauten.ch';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '1.7.0.0', 'max' => _PS_VERSION_];
@@ -42,11 +42,14 @@ class InternautenFreeDeliveryText extends Module
 
     public function install()
     {
+        $defaults = [
+            'de' => 'Noch {amount} bis zur kostenlosen Lieferung!',
+            'fr' => 'Plus que {amount} pour profiter de la livraison gratuite !',
+            'it' => 'Ancora {amount} per la consegna gratuita!',
+        ];
         $texts = [];
         foreach (Language::getLanguages(false) as $language) {
-            $texts[(int) $language['id_lang']] = $language['iso_code'] === 'de'
-                ? 'Noch {amount} bis zur kostenlosen Lieferung!'
-                : 'Add {amount} more to get free delivery!';
+            $texts[(int) $language['id_lang']] = $defaults[$language['iso_code']] ?? 'Add {amount} more to get free delivery!';
         }
 
         return parent::install()

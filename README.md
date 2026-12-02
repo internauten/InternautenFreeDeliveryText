@@ -12,7 +12,8 @@ A PrestaShop module that shows a message in the shopping cart with the amount st
 
 - Shows the missing amount in the shopping cart, updated live when quantities change or products are removed
 - Considers both the global setting "Free shipping starts at" and carrier specific price ranges (see [How it works](#how-it-works))
-- Per-language text with an `{amount}` placeholder (default texts in English and German)
+- Per-language text with an `{amount}` placeholder (default texts in German, English, French and Italian)
+- Back office translated into German (`de`), English (`en`), French (`fr`) and Italian (`it`)
 - Configurable position: below the product list, between the totals and the voucher field, or both
 - Optional: offer only carriers of the customer's **default group**
 - Tested with PrestaShop 9.1.4 and the `warehouse` theme (child theme `warehousechild`)
