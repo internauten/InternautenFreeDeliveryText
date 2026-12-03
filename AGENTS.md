@@ -7,8 +7,8 @@ License: MIT
 # Agent Instructions for InternautenFreeDeliveryText
 
 This file contains the instructions for AI coding agents in this repository.
-`CLAUDE.md` imports this file. `.github/copilot-instructions.md` contains an identical copy of the rules below.
-When changing any rule, update both files in the same commit and run `scripts/check-instructions-sync.sh` (it fails if the rule sections differ).
+It is the single source of the rules: `CLAUDE.md` imports it and `.github/copilot-instructions.md` refers to it.
+Details of the local development environment are in `AGENTS.local.md` (not committed).
 
 ## Project context
 
@@ -16,7 +16,7 @@ When changing any rule, update both files in the same commit and run `scripts/ch
 - The module shows the amount still missing for free delivery in the shopping cart (per-language text with an `{amount}` placeholder).
 - Hooks:
   - `displayShoppingCartFooter`: message below the product list (refreshed after AJAX cart updates by `views/js/cart.js`, registered via `actionFrontControllerSetMedia`).
-  - `displayInternautenFreeDeliveryText`: custom hook, called by the child theme template `checkout/_partials/cart-detailed-totals.tpl` (repository `wowtheme`) between the cart totals and the voucher field. The module needs no JavaScript there because PrestaShop re-renders that partial on cart changes.
+  - `displayInternautenFreeDeliveryText`: custom hook, called by the child theme template `checkout/_partials/cart-detailed-totals.tpl` (maintained outside this repository) between the cart totals and the voucher field. The module needs no JavaScript there because PrestaShop re-renders that partial on cart changes.
 - The missing amount follows the PrestaShop core: tax included totals, threshold = lowest of `PS_SHIPPING_FREE_PRICE` and carrier price ranges with delivery price 0.
 - Target platforms:
   - PrestaShop >= 9.1.4
@@ -40,7 +40,7 @@ When changing any rule, update both files in the same commit and run `scripts/ch
 ## Boundaries
 
 - Do not run `git commit`, `git push`, or create tags unless explicitly asked.
-- Treat `../WoWGetPrestaLocal/html` (PrestaShop core) as read-only reference; never edit it.
+- Treat the PrestaShop core (path in `AGENTS.local.md`) as read-only reference; never edit it.
 - Never modify `AGENTS.local.md` content in committed files or copy its values elsewhere.
 
 ## Coding standards
@@ -73,8 +73,8 @@ Do not add headers to existing files only because you modified them. Exempt: the
 - Only change hook names, service IDs, configuration keys, and database structures when there is a clear migration strategy.
 - Database or configuration changes require an upgrade script `internautenfreedeliverytext/upgrade/upgrade-X.Y.Z.php` matching the new module version.
   Not every version bump needs one: purely functional or textual changes without database or configuration impact may skip it, so the latest upgrade script can be older than the current module version.
-- The module is loaded locally into the PrestaShop environment from `WoWGetPrestaLocal`.
-- The PrestaShop core reference code is at `../WoWGetPrestaLocal/html` (relative to this repository). Use it as the primary reference for analysis, comparison, and compatibility checks.
+- The module is loaded into a local PrestaShop environment (see `AGENTS.local.md`).
+- Use the PrestaShop core reference code (path in `AGENTS.local.md`) as the primary reference for analysis, comparison, and compatibility checks.
 
 ### Translations
 
@@ -89,14 +89,10 @@ Do not add headers to existing files only because you modified them. Exempt: the
 
 ## Local development environment
 
-- Docker Compose project: `../WoWGetPrestaLocal/docker-compose.yml`. Run `docker compose` commands from `../WoWGetPrestaLocal`.
-- Services / containers: `db` (`wow-presta-db`, MariaDB), `php` (`wow-presta-php`, PHP-FPM), `nginx` (`wow-presta-nginx`).
-- Front office: `http://localhost:8081`. The back office URL, DB credentials, and DB name are in `AGENTS.local.md` (not committed); read it when needed.
-- The `internautenfreedeliverytext/` folder is mounted into the shop via Docker volume at `modules/internautenfreedeliverytext`, so file changes are live without copying.
-- Clear the cache after template, hook, or config changes: `docker compose exec php sh -c 'rm -rf var/cache/prod var/cache/dev'`
-- Logs: `../WoWGetPrestaLocal/html/var/logs/`
-- DB table prefix: `ps_` (use `_DB_PREFIX_` in code, never a hardcoded prefix).
-- Never write credentials or the back office folder name into committed files.
+- Read `AGENTS.local.md` for the local setup (Docker services, URLs, paths, logs, database access). If it does not exist, ask the user instead of guessing.
+- Clear the PrestaShop cache after template, hook, or config changes.
+- DB table prefix: use `_DB_PREFIX_` in code, never a hardcoded prefix.
+- Never write credentials, the back office folder name, or other local environment details into committed files.
 
 ## Versioning and documentation
 
